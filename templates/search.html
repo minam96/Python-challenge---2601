@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>apartment Scrapper</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Search Results for : "{{keyword}}"</h1>
+      <a role="button" target="_blank" href="/export?keyword={{keyword}}">
+        Export CSV
+      </a>
+
+      <table role="grid">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for job in jobs %}
+
+          <tr>
+            <td>{{job.title}}</td>
+            <td>{{job.name}}</td>
+            <td>{{job.price}}</td>
+            <td><a href="{{job.link}}" target="_blank">보러가기</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
